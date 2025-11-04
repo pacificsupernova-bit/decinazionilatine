@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Quiz Declinazioni</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 16px; }
+      .grid { display: grid; gap: 8px; }
+      .row { display: grid; grid-template-columns: 140px 1fr; gap: 8px; }
+      input { padding: 8px; border: 1px solid #ccc; border-radius: 10px; }
+      button { padding: 10px 14px; border-radius: 12px; border: 1px solid #ccc; background: #f7f7f7; }
+      .ok { border-color: #22c55e; } .ko { border-color: #ef4444; }
+      .muted { color: #666; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <h1>Quiz Declinazioni Latine</h1>
+
+    <div class="grid">
+      <div>
+        <label>Modalità:
+          <select id="mode">
+            <option value="byDecl">Scegli declinazione</option>
+            <option value="any">Qualsiasi</option>
+          </select>
+        </label>
+        <label id="decl-wrap"> Declinazione:
+          <select id="decl">
+            <option value="1">I</option><option value="2">II</option><option value="3">III</option>
+            <option value="4">IV</option><option value="5">V</option>
+          </select>
+        </label>
+        <button id="btn-new">Nuovo sostantivo</button>
+        <button id="btn-solve">Mostra soluzione</button>
+        <button id="btn-reset">Azzera punteggio</button>
+      </div>
+
+      <div class="muted">Punteggio: <span id="score">0/0</span></div>
+
+      <div id="word" class="muted">—</div>
+
+      <div class="grid" id="forms"></div>
+
+      <div>
+        <button id="btn-check">Finito — correggi</button>
+      </div>
+
+      <p class="muted">Suggerimento: niente macron richiesti; minuscole/maiuscole indifferenti.</p>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js');
+      }
+    </script>
+  </body>
+</html>
